@@ -1,8 +1,22 @@
-# Optional Render Blueprint. You can also create the Static Site by hand in the
+# Optional Render Blueprint. You can also create both services by hand in the
 # Render dashboard (see README). Both give the same result.
 services:
+  # The demo page that hosts the XCALLY Virtual Agent widget.
   - type: web
     name: xcally-va-demo
     runtime: static
     buildCommand: ""
     staticPublishPath: .
+
+  # Celesta Bank mock API that the Virtual Agent calls through its webhook tools.
+  - type: web
+    name: celesta-bank-api
+    runtime: node
+    plan: free
+    rootDir: bank-api
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_API_KEY
+        value: celesta-demo-key

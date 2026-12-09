@@ -1,0 +1,82 @@
+{
+  "type": "webhook",
+  "name": "create_handoff_case",
+  "description": "Register a handoff case in the bank's CRM with a short summary before transferring the conversation to a live agent, so the agent does not need to ask again. Call it right before the transfer.",
+  "response_timeout_secs": 20,
+  "interruption_mode": "allow",
+  "force_pre_tool_speech": false,
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "always",
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "execution_mode": "immediate",
+  "api_schema": {
+    "request_headers": {
+      "X-API-Key": "celesta-demo-key"
+    },
+    "url": "https://celesta-bank-api.onrender.com/api/v1/handoff",
+    "method": "POST",
+    "path_params_schema": {},
+    "query_params_schema": null,
+    "request_body_schema": {
+      "description": "",
+      "dynamic_variable": "",
+      "is_omitted": false,
+      "type": "object",
+      "required": [
+        "reason",
+        "summary"
+      ],
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "The verified customer's number, or empty if the customer was not verified.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Short reason for the handoff.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt",
+          "enum": [
+            "customer_request",
+            "mortgage",
+            "loan",
+            "complaint",
+            "fraud",
+            "dispute",
+            "card_limits",
+            "close_account",
+            "unresolved"
+          ]
+        },
+        "priority": {
+          "type": "string",
+          "description": "urgent for fraud or a stolen card, high for complaints, otherwise normal.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt",
+          "enum": [
+            "normal",
+            "high",
+            "urgent"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Two or three sentences summarising what the customer needs and what was already done in this conversation.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt"
+        }
+      }
+    },
+    "content_type": "application/json",
+    "auth_connection": null
+  }
+}

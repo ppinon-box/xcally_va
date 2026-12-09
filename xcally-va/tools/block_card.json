@@ -1,0 +1,67 @@
+{
+  "type": "webhook",
+  "name": "block_card",
+  "description": "Block one of the verified customer's cards immediately. Use when a card is lost, stolen, damaged or the customer suspects fraud. Confirm the last 4 digits and the reason with the customer before calling. A replacement is ordered automatically unless the reason is temporary.",
+  "response_timeout_secs": 20,
+  "interruption_mode": "allow",
+  "force_pre_tool_speech": false,
+  "assignments": [],
+  "tool_call_sound": null,
+  "tool_call_sound_behavior": "always",
+  "dynamic_variables": {
+    "dynamic_variable_placeholders": {}
+  },
+  "execution_mode": "immediate",
+  "api_schema": {
+    "request_headers": {
+      "X-API-Key": "celesta-demo-key"
+    },
+    "url": "https://celesta-bank-api.onrender.com/api/v1/cards/block",
+    "method": "POST",
+    "path_params_schema": {},
+    "query_params_schema": null,
+    "request_body_schema": {
+      "description": "",
+      "dynamic_variable": "",
+      "is_omitted": false,
+      "type": "object",
+      "required": [
+        "customer_id",
+        "card_last4",
+        "reason"
+      ],
+      "properties": {
+        "customer_id": {
+          "type": "string",
+          "description": "The verified customer's number, exactly as returned by verify_customer (for example C-1001).",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt"
+        },
+        "card_last4": {
+          "type": "string",
+          "description": "The last 4 digits of the card to block.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt"
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why the card is being blocked.",
+          "dynamic_variable": "",
+          "constant_value": "",
+          "value_type": "llm_prompt",
+          "enum": [
+            "lost",
+            "stolen",
+            "damaged",
+            "suspected_fraud",
+            "temporary"
+          ]
+        }
+      }
+    },
+    "content_type": "application/json",
+    "auth_connection": null
+  }
+}

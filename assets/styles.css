@@ -199,3 +199,6 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Demo credentials line under the prompts */
+.demo-creds { margin-top: 20px; text-align: center; color: inherit; opacity: .85; font-size: .95rem; }

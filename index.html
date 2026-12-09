@@ -56,9 +56,9 @@
             </div>
             <div class="chat-mock-body">
               <div class="bubble bot">Hi! 👋 How can I help you today?</div>
-              <div class="bubble user">I'd like to check the status of my order.</div>
-              <div class="bubble bot">Sure. Could you share your order number?</div>
-              <div class="bubble user">#A-10482</div>
+              <div class="bubble user">I think I lost my debit card.</div>
+              <div class="bubble bot">I can block it right away. First, what's your customer number?</div>
+              <div class="bubble user">1003</div>
               <div class="bubble bot typing"><span></span><span></span><span></span></div>
             </div>
           </div>
@@ -95,15 +95,18 @@
     <section id="try" class="section section-alt">
       <div class="container">
         <h2 class="section-title">Try these prompts</h2>
-        <p class="section-sub">Click one to copy it, then paste it into the chat widget.</p>
+        <p class="section-sub">The agent plays Stella, the assistant of Celesta Bank, a fictional bank. Click a prompt to copy it, then paste it into the chat widget.</p>
         <div class="prompts">
-          <button class="prompt" type="button">What are your opening hours?</button>
-          <button class="prompt" type="button">I want to track my order.</button>
-          <button class="prompt" type="button">How do I reset my password?</button>
-          <button class="prompt" type="button">I'd like to book an appointment.</button>
-          <button class="prompt" type="button">Can I speak to a human agent?</button>
-          <button class="prompt" type="button">What payment methods do you accept?</button>
+          <button class="prompt" type="button">What's my account balance?</button>
+          <button class="prompt" type="button">Show my last 5 transactions.</button>
+          <button class="prompt" type="button">I lost my card, please block it.</button>
+          <button class="prompt" type="button">Where is my new card? Tracking CEL-TRK-55821</button>
+          <button class="prompt" type="button">What's the status of claim CLM-20481?</button>
+          <button class="prompt" type="button">What's the interest rate on savings?</button>
+          <button class="prompt" type="button">Is the Springfield branch open on Saturday?</button>
+          <button class="prompt" type="button">I'd like a mortgage quote, can I talk to someone?</button>
         </div>
+        <p class="demo-creds">Demo customers (fictional): customer number <strong>1001</strong> with PIN <strong>1234</strong>, <strong>1002</strong> with PIN <strong>4321</strong>, or <strong>1003</strong> with PIN <strong>9999</strong>.</p>
         <p class="toast" role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -122,7 +125,7 @@
           <article class="card feature">
             <div class="icon" aria-hidden="true">🧭</div>
             <h3>Guided self-service</h3>
-            <p>Walks customers through tasks like tracking, bookings and account help.</p>
+            <p>Walks customers through tasks like blocking a card or tracking a delivery.</p>
           </article>
           <article class="card feature">
             <div class="icon" aria-hidden="true">🤝</div>
@@ -137,7 +140,7 @@
           <article class="card feature">
             <div class="icon" aria-hidden="true">🔌</div>
             <h3>Connected to your systems</h3>
-            <p>Looks up orders, tickets and customer data through integrations.</p>
+            <p>Calls the bank's API live to check balances, cards, deliveries and claims.</p>
           </article>
           <article class="card feature">
             <div class="icon" aria-hidden="true">📊</div>
