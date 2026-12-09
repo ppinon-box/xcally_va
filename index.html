@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Agent Demo | XCALLY</title>
+  <meta name="description" content="Live demo of an XCALLY Virtual Agent: chat with the assistant from the widget in the corner of this page." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Virtual Agent Demo home">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="32" height="32" />
+        <span class="brand-name">Virtual Agent <span class="brand-accent">Demo</span></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#try">Try it</a>
+        <a href="#features">Capabilities</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================ HERO ============================ -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Live demo · powered by XCALLY</p>
+          <h1>Meet your <span class="gradient-text">Virtual Agent</span></h1>
+          <p class="lead">
+            An always-on assistant that answers questions, guides customers through
+            common tasks, and hands off to a human agent when it matters.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#try">Start a conversation</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hint">
+            <span class="pulse" aria-hidden="true"></span>
+            Look for the chat button in the bottom-right corner of the page.
+          </p>
+        </div>
+
+        <!-- Decorative mock conversation (static picture, NOT the real widget) -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="chat-mock">
+            <div class="chat-mock-header">
+              <span class="avatar"></span>
+              <div>
+                <strong>Virtual Agent</strong>
+                <small>Online · replies instantly</small>
+              </div>
+            </div>
+            <div class="chat-mock-body">
+              <div class="bubble bot">Hi! 👋 How can I help you today?</div>
+              <div class="bubble user">I'd like to check the status of my order.</div>
+              <div class="bubble bot">Sure. Could you share your order number?</div>
+              <div class="bubble user">#A-10482</div>
+              <div class="bubble bot typing"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= HOW IT WORKS ======================= -->
+    <section id="how" class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-sub">Three steps from first message to resolution.</p>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-num">1</span>
+            <h3>Open the chat</h3>
+            <p>Click the chat button in the corner. The Virtual Agent greets you right away.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">2</span>
+            <h3>Ask anything</h3>
+            <p>Type naturally. The agent understands intent and asks for details when needed.</p>
+          </li>
+          <li class="card step">
+            <span class="step-num">3</span>
+            <h3>Get it solved</h3>
+            <p>Get an instant answer, or a smooth handoff to a live agent with full context.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================== TRY IT =========================== -->
+    <section id="try" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Try these prompts</h2>
+        <p class="section-sub">Click one to copy it, then paste it into the chat widget.</p>
+        <div class="prompts">
+          <button class="prompt" type="button">What are your opening hours?</button>
+          <button class="prompt" type="button">I want to track my order.</button>
+          <button class="prompt" type="button">How do I reset my password?</button>
+          <button class="prompt" type="button">I'd like to book an appointment.</button>
+          <button class="prompt" type="button">Can I speak to a human agent?</button>
+          <button class="prompt" type="button">What payment methods do you accept?</button>
+        </div>
+        <p class="toast" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ========================= FEATURES =========================== -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">What the Virtual Agent can do</h2>
+        <p class="section-sub">Built on the XCALLY omnichannel contact center platform.</p>
+        <div class="grid">
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">⚡</div>
+            <h3>24/7 instant answers</h3>
+            <p>Handles frequent questions at any hour, with no queue and no wait.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🧭</div>
+            <h3>Guided self-service</h3>
+            <p>Walks customers through tasks like tracking, bookings and account help.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Human handoff</h3>
+            <p>Escalates to a live agent and passes along the full conversation.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🌐</div>
+            <h3>Omnichannel</h3>
+            <p>The same agent logic can serve web chat, messaging apps and voice.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">🔌</div>
+            <h3>Connected to your systems</h3>
+            <p>Looks up orders, tickets and customer data through integrations.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>Measurable</h3>
+            <p>Track containment, satisfaction and handoff reasons from one place.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================= -->
+    <section class="section">
+      <div class="container">
+        <div class="cta">
+          <h2>Ready to see it in action?</h2>
+          <p>Open the chat in the bottom-right corner and start talking to the Virtual Agent.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Virtual Agent Demo. For demonstration purposes only.</p>
+      <p class="muted">XCALLY is a trademark of its respective owner.</p>
+    </div>
+  </footer>
+
+  <script src="assets/main.js" defer></script>
+
+  <!--
+  ########################################################################
+  ##                                                                    ##
+  ##   >>>  PASTE THE XCALLY VIRTUAL AGENT WIDGET SNIPPET BELOW  <<<    ##
+  ##                                                                    ##
+  ##   1. In XCALLY, open the website chat / Virtual Agent settings     ##
+  ##      and copy the embed snippet (usually one or more <script>      ##
+  ##      tags, sometimes with a small config block).                  ##
+  ##   2. Paste it between the START and END markers below, exactly     ##
+  ##      as provided. Do not wrap it in another <script> tag.          ##
+  ##   3. Keep it here, right before </body>, so the page content       ##
+  ##      loads first and the widget appears on top of it.              ##
+  ##   4. Commit and push. Render redeploys the site automatically.     ##
+  ##                                                                    ##
+  ##   If the widget loads from your XCALLY server, make sure that      ##
+  ##   server allows this site's domain (e.g. your-site.onrender.com)   ##
+  ##   in its allowed origins / CORS settings.                          ##
+  ##                                                                    ##
+  ########################################################################
+  -->
+
+  <!-- ===== XCALLY WIDGET SNIPPET: START ===== -->
+
+  <!-- ===== XCALLY WIDGET SNIPPET: END ===== -->
+</body>
+</html>

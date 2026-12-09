@@ -1,0 +1,8 @@
+# Optional Render Blueprint. You can also create the Static Site by hand in the
+# Render dashboard (see README). Both give the same result.
+services:
+  - type: web
+    name: xcally-va-demo
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
