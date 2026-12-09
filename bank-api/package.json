@@ -1,0 +1,12 @@
+{
+  "name": "celesta-bank-mock-api",
+  "version": "1.0.0",
+  "description": "Fictional banking API for the XCALLY Virtual Agent demo",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Celesta Bank API · Live calls</title>
+<style>
+  :root { --bg:#0f1530; --card:#171f42; --line:#26305c; --text:#e8ecff; --muted:#8d97c7; --ok:#2fd39a; --warn:#ffb547; --err:#ff6b81; --accent:#4cc3ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  h1 { font-size:18px; margin:0; }
+  .tag { font-size:12px; color:var(--muted); }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 4px rgba(47,211,154,.15); display:inline-block; }
+  main { padding:20px 28px; max-width:1100px; }
+  .empty { color:var(--muted); padding:40px 0; text-align:center; }
+  .call { background:var(--card); border:1px solid var(--line); border-radius:10px; margin-bottom:12px; overflow:hidden; }
+  .call.new { animation:flash 1.2s ease-out; }
+  @keyframes flash { from { border-color:var(--accent); } to { border-color:var(--line); } }
+  .row { display:flex; gap:12px; align-items:center; padding:10px 14px; cursor:pointer; }
+  .m { font-weight:700; font-size:12px; padding:2px 8px; border-radius:6px; background:#22306a; color:var(--accent); }
+  .s { font-weight:700; } .s.ok { color:var(--ok); } .s.w { color:var(--warn); } .s.e { color:var(--err); }
+  .p { font-family:ui-monospace,Menlo,Consolas,monospace; flex:1; word-break:break-all; }
+  .t { color:var(--muted); font-size:12px; white-space:nowrap; }
+  pre { margin:0; padding:12px 14px; border-top:1px solid var(--line); background:#0c1128; font-size:12px; overflow:auto; max-height:320px; display:none; }
+  .call.open pre { display:block; }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot"></span>
+  <h1>Celesta Bank API · live calls from the Virtual Agent</h1>
+  <span class="tag">Fictional bank, demo data only. Refreshes every 2 seconds. Click a call to see the payload.</span>
+</header>
+<main id="list"><div class="empty">Waiting for the first API call from the Virtual Agent…</div></main>
+<script>
+  var seen = {}, open = {};
+  function cls(s) { return s < 300 ? "ok" : s < 500 ? "w" : "e"; }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function render(calls) {
+    var list = document.getElementById("list");
+    if (!calls.length) return;
+    list.innerHTML = calls.map(function (c) {
+      var key = c.at + c.path, isNew = !seen[key];
+      seen[key] = true;
+      var detail = (c.request ? "Request\n" + JSON.stringify(c.request, null, 2) + "\n\n" : "") + "Response\n" + JSON.stringify(c.response, null, 2);
+      return '<div class="call' + (isNew ? " new" : "") + (open[key] ? " open" : "") + '" data-k="' + esc(key) + '">' +
+        '<div class="row"><span class="m">' + c.method + '</span><span class="p">' + esc(c.path) + '</span>' +
+        '<span class="s ' + cls(c.status) + '">' + c.status + '</span><span class="t">' + c.ms + ' ms · ' + new Date(c.at).toLocaleTimeString() + '</span></div>' +
+        '<pre>' + esc(detail) + '</pre></div>';
+    }).join("");
+  }
+  document.getElementById("list").addEventListener("click", function (e) {
+    var el = e.target.closest(".call"); if (!el) return;
+    var k = el.getAttribute("data-k"); open[k] = !open[k]; el.classList.toggle("open");
+  });
+  function poll() {
+    fetch("/api/log", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) { render(d.calls || []); }).catch(function () {});
+  }
+  poll(); setInterval(poll, 2000);
+</script>
+</body>
+</html>

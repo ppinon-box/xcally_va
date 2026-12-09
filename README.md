@@ -2,14 +2,19 @@
 Demo environment for the XCALLY Virtual Agent solution.
 
 A single static web page (plain HTML, CSS and JavaScript, no build step) that hosts the
-XCALLY Virtual Agent chat widget so prospects can try it live.
+XCALLY Virtual Agent chat widget so prospects can try it live. The agent plays **Stella**, the
+assistant of **Celesta Bank**, a fictional bank: it answers FAQs from a knowledge base, calls a mock
+banking API for live lookups (balance, transactions, cards, card delivery, claims) and hands off to a
+live agent.
 
 ```
+bank-api/           Celesta Bank mock API (Node, no dependencies) + live call console  -> see bank-api/README.md
+xcally-va/          what to load into XCALLY VA: prompt, knowledge base, webhook tools -> see xcally-va/README.md
 index.html          the demo page (the widget snippet goes here)
 assets/styles.css   styles
 assets/main.js      small enhancements (copy-to-clipboard prompts, footer year)
 assets/xcally-logo.svg  XCALLY logo (favicon, header, mock chat avatar)
-render.yaml         optional Render Blueprint
+render.yaml         optional Render Blueprint (demo page + mock API)
 ```
 
 ## Where to paste the XCALLY widget snippet
