@@ -8,7 +8,7 @@ XCALLY Virtual Agent chat widget so prospects can try it live.
 index.html          the demo page (the widget snippet goes here)
 assets/styles.css   styles
 assets/main.js      small enhancements (copy-to-clipboard prompts, footer year)
-assets/favicon.svg  icon
+assets/xcally-logo.svg  XCALLY logo (favicon, header, mock chat avatar)
 render.yaml         optional Render Blueprint
 ```
 
