@@ -23,6 +23,17 @@ for (const t of topics) {
 }
 fs.writeFileSync(here("knowledge-base", "celesta-bank-faq.md"), md);
 
+// Spanish version (main language of the demo agent)
+const es = JSON.parse(fs.readFileSync(here("knowledge-base", "faq.es.json"), "utf8"));
+let mdEs = `# ${es.title}\n\n> ${es.note}\n\n${es.intro}\n\n`;
+for (const t of [...new Set(es.intents.map((i) => i.topic))]) {
+  mdEs += `## ${t}\n\n`;
+  for (const i of es.intents.filter((x) => x.topic === t)) {
+    mdEs += `### ${i.question}\n\n${es.also}: ${i.phrasings.map((p) => `"${p}"`).join(", ")}.\n\n${i.answer}\n\n`;
+  }
+}
+fs.writeFileSync(here("knowledge-base", "celesta-bank-faq.es.md"), mdEs);
+
 const csvCell = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
 const csv = ["intent_id,topic,question,sample_phrasings,answer,api_tool,handoff"]
   .concat(kb.intents.map((i) => [i.id, i.topic, i.question, i.phrasings.join(" | "), i.answer, i.api_tool || "", i.handoff ? "yes" : i.handoff_suggested ? "offer" : ""].map(csvCell).join(",")))
@@ -31,83 +42,83 @@ fs.writeFileSync(here("knowledge-base", "celesta-bank-faq.csv"), csv + "\n");
 
 // ---------- webhook tools ----------
 const prop = (type, description, extra = {}) => ({ type, description, dynamic_variable: "", constant_value: "", value_type: "llm_prompt", ...extra });
-const CUSTOMER_ID = prop("string", "The verified customer's number, exactly as returned by verify_customer (for example C-1001).");
+const CUSTOMER_ID = prop("string", "Número del cliente verificado, tal como lo devolvió verify_customer (por ejemplo C-1001).");
 
 const tools = [
   {
     name: "verify_customer",
-    description: "Verify the customer's identity. Call this before any tool that returns account, card, delivery or claim data for the customer. Ask the customer for their customer number and their 4-digit telephone banking PIN first. Never repeat the PIN back.",
+    description: "Verifica la identidad del cliente. Úsala antes de cualquier herramienta que devuelva datos de cuentas, tarjetas, envíos o aclaraciones del cliente. Primero pide al cliente su número de cliente y su NIP de banca telefónica de 4 dígitos. Nunca repitas el NIP.",
     path: "/api/v1/verify-customer",
     required: ["customer_id", "pin"],
-    properties: { customer_id: prop("string", "The customer number the customer gave, for example 1001 or C-1001."), pin: prop("string", "The customer's 4-digit telephone banking PIN.") },
+    properties: { customer_id: prop("string", "El número de cliente que dio el cliente, por ejemplo 1001 o C-1001."), pin: prop("string", "El NIP de banca telefónica de 4 dígitos del cliente.") },
   },
   {
     name: "get_accounts",
-    description: "Get the verified customer's accounts with available and current balances. Use when the customer asks about their balance or their accounts.",
+    description: "Obtiene las cuentas del cliente verificado con su saldo disponible y actual. Úsala cuando el cliente pregunte por su saldo o sus cuentas.",
     path: "/api/v1/accounts",
     required: ["customer_id"],
     properties: { customer_id: CUSTOMER_ID },
   },
   {
     name: "get_recent_transactions",
-    description: "Get the verified customer's most recent transactions, newest first. Use when the customer asks what they spent, whether a payment arrived, or about a specific charge.",
+    description: "Obtiene los movimientos más recientes del cliente verificado, del más nuevo al más antiguo. Úsala cuando el cliente pregunte en qué gastó, si llegó un pago o por un cargo concreto.",
     path: "/api/v1/transactions",
     required: ["customer_id"],
     properties: {
       customer_id: CUSTOMER_ID,
-      account_type: prop("string", "Which accounts to include: checking, savings, or all. Use all if the customer did not say.", { enum: ["checking", "savings", "all"] }),
-      limit: prop("number", "How many transactions to return, from 1 to 20. Use 5 if the customer did not say."),
+      account_type: prop("string", "Qué cuentas incluir: checking (cheques), savings (ahorro) o all (todas). Usa all si el cliente no lo dijo.", { enum: ["checking", "savings", "all"] }),
+      limit: prop("number", "Cuántos movimientos devolver, de 1 a 20. Usa 5 si el cliente no lo dijo."),
     },
   },
   {
     name: "get_cards",
-    description: "Get the verified customer's debit and credit cards with their status (active, blocked, in_delivery), last 4 digits, limits and tracking number when a card is being delivered.",
+    description: "Obtiene las tarjetas de débito y crédito del cliente verificado con su estado (active, blocked, in_delivery), últimos 4 dígitos, límites y número de guía si la tarjeta está en camino.",
     path: "/api/v1/cards",
     required: ["customer_id"],
     properties: { customer_id: CUSTOMER_ID },
   },
   {
     name: "block_card",
-    description: "Block one of the verified customer's cards immediately. Use when a card is lost, stolen, damaged or the customer suspects fraud. Confirm the last 4 digits and the reason with the customer before calling. A replacement is ordered automatically unless the reason is temporary.",
+    description: "Bloquea de inmediato una tarjeta del cliente verificado. Úsala si la tarjeta se perdió, fue robada, está dañada o el cliente sospecha fraude. Confirma con el cliente los últimos 4 dígitos y el motivo antes de llamarla. Se pide una reposición automáticamente salvo que el motivo sea temporary.",
     path: "/api/v1/cards/block",
     required: ["customer_id", "card_last4", "reason"],
     properties: {
       customer_id: CUSTOMER_ID,
-      card_last4: prop("string", "The last 4 digits of the card to block."),
-      reason: prop("string", "Why the card is being blocked.", { enum: ["lost", "stolen", "damaged", "suspected_fraud", "temporary"] }),
+      card_last4: prop("string", "Los últimos 4 dígitos de la tarjeta a bloquear."),
+      reason: prop("string", "Motivo del bloqueo.", { enum: ["lost", "stolen", "damaged", "suspected_fraud", "temporary"] }),
     },
   },
   {
     name: "track_card_delivery",
-    description: "Track the delivery of a new or replacement card. Send tracking_number when the customer has one (it starts with CEL-TRK); this does not need verification. Otherwise send customer_id of a verified customer to list all their card deliveries.",
+    description: "Rastrea el envío de una tarjeta nueva o de reposición. Envía tracking_number si el cliente lo tiene (empieza con CEL-TRK); así no hace falta verificar. Si no, envía customer_id de un cliente verificado para ver todos sus envíos.",
     path: "/api/v1/card-delivery",
     required: [],
-    properties: { tracking_number: prop("string", "The tracking number, for example CEL-TRK-55821. Leave empty if the customer does not have it."), customer_id: prop("string", "The verified customer's number. Only needed when there is no tracking number.") },
+    properties: { tracking_number: prop("string", "Número de guía, por ejemplo CEL-TRK-55821. Déjalo vacío si el cliente no lo tiene."), customer_id: prop("string", "Número del cliente verificado. Solo si no hay número de guía.") },
   },
   {
     name: "get_claim_status",
-    description: "Get the status of a dispute or fraud claim. Send claim_id when the customer has the reference (it starts with CLM); this does not need verification. Otherwise send customer_id of a verified customer to list all their claims.",
+    description: "Consulta el estado de una aclaración o reclamo por fraude. Envía claim_id si el cliente tiene el folio (empieza con CLM); así no hace falta verificar. Si no, envía customer_id de un cliente verificado para ver todas sus aclaraciones.",
     path: "/api/v1/claim-status",
     required: [],
-    properties: { claim_id: prop("string", "The claim reference, for example CLM-20481. Leave empty if the customer does not have it."), customer_id: prop("string", "The verified customer's number. Only needed when there is no claim reference.") },
+    properties: { claim_id: prop("string", "Folio de la aclaración, por ejemplo CLM-20481. Déjalo vacío si el cliente no lo tiene."), customer_id: prop("string", "Número del cliente verificado. Solo si no hay folio.") },
   },
   {
     name: "find_branches",
-    description: "Find Celesta Bank branches, their address, opening hours and services. Does not need verification.",
+    description: "Busca sucursales de Celesta Bank con su dirección, horario y servicios. No requiere verificación.",
     path: "/api/v1/branches",
     required: [],
-    properties: { city: prop("string", "The city the customer is interested in. Leave empty to list all branches.") },
+    properties: { city: prop("string", "Ciudad que le interesa al cliente. Déjalo vacío para ver todas las sucursales.") },
   },
   {
     name: "create_handoff_case",
-    description: "Register a handoff case in the bank's CRM with a short summary before transferring the conversation to a live agent, so the agent does not need to ask again. Call it right before the transfer.",
+    description: "Registra un caso de traspaso en el CRM del banco con un resumen breve antes de transferir la conversación a un agente humano, para que no tenga que volver a preguntar. Úsala justo antes de la transferencia.",
     path: "/api/v1/handoff",
     required: ["reason", "summary"],
     properties: {
-      customer_id: prop("string", "The verified customer's number, or empty if the customer was not verified."),
-      reason: prop("string", "Short reason for the handoff.", { enum: ["customer_request", "mortgage", "loan", "complaint", "fraud", "dispute", "card_limits", "close_account", "unresolved"] }),
-      priority: prop("string", "urgent for fraud or a stolen card, high for complaints, otherwise normal.", { enum: ["normal", "high", "urgent"] }),
-      summary: prop("string", "Two or three sentences summarising what the customer needs and what was already done in this conversation."),
+      customer_id: prop("string", "Número del cliente verificado, o vacío si no se verificó."),
+      reason: prop("string", "Motivo breve del traspaso.", { enum: ["customer_request", "mortgage", "loan", "complaint", "fraud", "dispute", "card_limits", "close_account", "unresolved"] }),
+      priority: prop("string", "urgent si hay fraude o tarjeta robada, high para quejas, si no normal.", { enum: ["normal", "high", "urgent"] }),
+      summary: prop("string", "Dos o tres frases que resumen qué necesita el cliente y qué se hizo ya en esta conversación."),
     },
   },
 ];

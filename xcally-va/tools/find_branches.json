@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "find_branches",
-  "description": "Find Celesta Bank branches, their address, opening hours and services. Does not need verification.",
+  "description": "Busca sucursales de Celesta Bank con su dirección, horario y servicios. No requiere verificación.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -29,7 +29,7 @@
       "properties": {
         "city": {
           "type": "string",
-          "description": "The city the customer is interested in. Leave empty to list all branches.",
+          "description": "Ciudad que le interesa al cliente. Déjalo vacío para ver todas las sucursales.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"

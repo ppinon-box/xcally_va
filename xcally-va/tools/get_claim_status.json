@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "get_claim_status",
-  "description": "Get the status of a dispute or fraud claim. Send claim_id when the customer has the reference (it starts with CLM); this does not need verification. Otherwise send customer_id of a verified customer to list all their claims.",
+  "description": "Consulta el estado de una aclaración o reclamo por fraude. Envía claim_id si el cliente tiene el folio (empieza con CLM); así no hace falta verificar. Si no, envía customer_id de un cliente verificado para ver todas sus aclaraciones.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -29,14 +29,14 @@
       "properties": {
         "claim_id": {
           "type": "string",
-          "description": "The claim reference, for example CLM-20481. Leave empty if the customer does not have it.",
+          "description": "Folio de la aclaración, por ejemplo CLM-20481. Déjalo vacío si el cliente no lo tiene.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "customer_id": {
           "type": "string",
-          "description": "The verified customer's number. Only needed when there is no claim reference.",
+          "description": "Número del cliente verificado. Solo si no hay folio.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
