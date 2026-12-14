@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "block_card",
-  "description": "Block one of the verified customer's cards immediately. Use when a card is lost, stolen, damaged or the customer suspects fraud. Confirm the last 4 digits and the reason with the customer before calling. A replacement is ordered automatically unless the reason is temporary.",
+  "description": "Bloquea de inmediato una tarjeta del cliente verificado. Úsala si la tarjeta se perdió, fue robada, está dañada o el cliente sospecha fraude. Confirma con el cliente los últimos 4 dígitos y el motivo antes de llamarla. Se pide una reposición automáticamente salvo que el motivo sea temporary.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -33,21 +33,21 @@
       "properties": {
         "customer_id": {
           "type": "string",
-          "description": "The verified customer's number, exactly as returned by verify_customer (for example C-1001).",
+          "description": "Número del cliente verificado, tal como lo devolvió verify_customer (por ejemplo C-1001).",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "card_last4": {
           "type": "string",
-          "description": "The last 4 digits of the card to block.",
+          "description": "Los últimos 4 dígitos de la tarjeta a bloquear.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "reason": {
           "type": "string",
-          "description": "Why the card is being blocked.",
+          "description": "Motivo del bloqueo.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt",

@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "track_card_delivery",
-  "description": "Track the delivery of a new or replacement card. Send tracking_number when the customer has one (it starts with CEL-TRK); this does not need verification. Otherwise send customer_id of a verified customer to list all their card deliveries.",
+  "description": "Rastrea el envío de una tarjeta nueva o de reposición. Envía tracking_number si el cliente lo tiene (empieza con CEL-TRK); así no hace falta verificar. Si no, envía customer_id de un cliente verificado para ver todos sus envíos.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -29,14 +29,14 @@
       "properties": {
         "tracking_number": {
           "type": "string",
-          "description": "The tracking number, for example CEL-TRK-55821. Leave empty if the customer does not have it.",
+          "description": "Número de guía, por ejemplo CEL-TRK-55821. Déjalo vacío si el cliente no lo tiene.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "customer_id": {
           "type": "string",
-          "description": "The verified customer's number. Only needed when there is no tracking number.",
+          "description": "Número del cliente verificado. Solo si no hay número de guía.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"

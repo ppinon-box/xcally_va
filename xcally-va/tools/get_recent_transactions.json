@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "get_recent_transactions",
-  "description": "Get the verified customer's most recent transactions, newest first. Use when the customer asks what they spent, whether a payment arrived, or about a specific charge.",
+  "description": "Obtiene los movimientos más recientes del cliente verificado, del más nuevo al más antiguo. Úsala cuando el cliente pregunte en qué gastó, si llegó un pago o por un cargo concreto.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -31,14 +31,14 @@
       "properties": {
         "customer_id": {
           "type": "string",
-          "description": "The verified customer's number, exactly as returned by verify_customer (for example C-1001).",
+          "description": "Número del cliente verificado, tal como lo devolvió verify_customer (por ejemplo C-1001).",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "account_type": {
           "type": "string",
-          "description": "Which accounts to include: checking, savings, or all. Use all if the customer did not say.",
+          "description": "Qué cuentas incluir: checking (cheques), savings (ahorro) o all (todas). Usa all si el cliente no lo dijo.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt",
@@ -50,7 +50,7 @@
         },
         "limit": {
           "type": "number",
-          "description": "How many transactions to return, from 1 to 20. Use 5 if the customer did not say.",
+          "description": "Cuántos movimientos devolver, de 1 a 20. Usa 5 si el cliente no lo dijo.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"

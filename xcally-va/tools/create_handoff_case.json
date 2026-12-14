@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "create_handoff_case",
-  "description": "Register a handoff case in the bank's CRM with a short summary before transferring the conversation to a live agent, so the agent does not need to ask again. Call it right before the transfer.",
+  "description": "Registra un caso de traspaso en el CRM del banco con un resumen breve antes de transferir la conversación a un agente humano, para que no tenga que volver a preguntar. Úsala justo antes de la transferencia.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -32,14 +32,14 @@
       "properties": {
         "customer_id": {
           "type": "string",
-          "description": "The verified customer's number, or empty if the customer was not verified.",
+          "description": "Número del cliente verificado, o vacío si no se verificó.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "reason": {
           "type": "string",
-          "description": "Short reason for the handoff.",
+          "description": "Motivo breve del traspaso.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt",
@@ -57,7 +57,7 @@
         },
         "priority": {
           "type": "string",
-          "description": "urgent for fraud or a stolen card, high for complaints, otherwise normal.",
+          "description": "urgent si hay fraude o tarjeta robada, high para quejas, si no normal.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt",
@@ -69,7 +69,7 @@
         },
         "summary": {
           "type": "string",
-          "description": "Two or three sentences summarising what the customer needs and what was already done in this conversation.",
+          "description": "Dos o tres frases que resumen qué necesita el cliente y qué se hizo ya en esta conversación.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"

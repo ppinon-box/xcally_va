@@ -1,7 +1,7 @@
 {
   "type": "webhook",
   "name": "verify_customer",
-  "description": "Verify the customer's identity. Call this before any tool that returns account, card, delivery or claim data for the customer. Ask the customer for their customer number and their 4-digit telephone banking PIN first. Never repeat the PIN back.",
+  "description": "Verifica la identidad del cliente. Úsala antes de cualquier herramienta que devuelva datos de cuentas, tarjetas, envíos o aclaraciones del cliente. Primero pide al cliente su número de cliente y su NIP de banca telefónica de 4 dígitos. Nunca repitas el NIP.",
   "response_timeout_secs": 20,
   "interruption_mode": "allow",
   "force_pre_tool_speech": false,
@@ -40,14 +40,14 @@
       "properties": {
         "customer_id": {
           "type": "string",
-          "description": "The customer number the customer gave, for example 1001 or C-1001.",
+          "description": "El número de cliente que dio el cliente, por ejemplo 1001 o C-1001.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
         },
         "pin": {
           "type": "string",
-          "description": "The customer's 4-digit telephone banking PIN.",
+          "description": "El NIP de banca telefónica de 4 dígitos del cliente.",
           "dynamic_variable": "",
           "constant_value": "",
           "value_type": "llm_prompt"
